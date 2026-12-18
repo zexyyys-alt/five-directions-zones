@@ -1,6 +1,9 @@
 # Spherical Zones, Gaussian Minima, and Kunisky's Volumetric Zone Conjecture
 
-**Author:** Armandas Holm
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25369114.svg)](https://doi.org/10.5281/zenodo.25369114)
+
+**Author:** Armandas Holm  
+**Permanent DOI:** https://doi.org/10.5281/zenodo.25369114
 
 ## Overview
 
