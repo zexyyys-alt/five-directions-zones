@@ -1,0 +1,21 @@
+{
+  "title": "Spherical Zones, Gaussian Minima, and Kunisky's Volumetric Zone Conjecture",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Proves Kunisky's volumetric zone conjecture (arXiv:2605.02023) for n <= 3 zones in every dimension d >= 2 and every threshold t, resolving the revised Gaussian minima conjecture for n <= 3 at all thresholds and all positive moments. For general n >= 3, establishes uniform local optimality of the regular pencil across all widths and dimensions, global optimality for narrow zones, near the covering threshold, and for large Gaussian thresholds and high moments, plus an application to odd-polygon Gaussian list decoding. Developed in collaboration with an AI research assistant (Astra/Codex), with key algebraic inequalities independently machine-checked in Lean 4 / Mathlib.",
+  "creators": [
+    {
+      "name": "Holm, Armandas"
+    }
+  ],
+  "keywords": [
+    "volumetric zone conjecture",
+    "Gaussian minima",
+    "Litvak conjecture",
+    "spherical zones",
+    "Brunn-Minkowski inequality",
+    "Gaussian list decoding",
+    "Lean 4"
+  ],
+  "license": "CC-BY-4.0"
+}

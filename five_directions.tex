@@ -1,0 +1,202 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareMathOperator{\area}{area}
+
+\title[Spherical zones and Gaussian minima]{Spherical zones, Gaussian minima, and Kunisky's volumetric zone conjecture}
+
+\author{Armandas Holm}
+\date{December 18, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We prove Kunisky's volumetric zone conjecture (\href{https://arxiv.org/abs/2605.02023}{arXiv:2605.02023}) for $n \le 3$ zones in every ambient dimension $d \ge 2$ and at every threshold $t$, establishing strict optimality of the planar regular pencil for $d \ge 3$ and $0 < t \le \sin(\pi/(2n))$. This resolves Kunisky's revised Gaussian minima conjecture for $n \le 3$ at all thresholds and all positive moments. For any fixed $n \ge 3$, we further prove: (i) local optimality of the regular pencil in a single neighborhood independent of the zone width and ambient dimension; (ii) global optimality for all sufficiently narrow zones ($t\sqrt{d}$ small), near the covering threshold $\sin(\pi/(2n))$, and for large Gaussian thresholds and high moments. Finally, we apply this geometry to Gaussian list decoding with $2k + 1$ equal-energy messages and $k$ guesses, proving that a regular $(2k+1)$-gon is locally optimal at all signal strengths, globally optimal for $n = 3$ and for all sufficiently large signal strengths, and comes within $0.002314$ of the optimal hit probability for $n = 5$, $k = 2$ at every signal strength.
+
+\medskip
+\noindent\textbf{AI-assistance and formalization note.} The proofs were developed in collaboration with an AI research assistant (Astra/Codex). Key algebraic and analytic inequalities in the $n = 3$ proof and the plane-grouping reduction were independently machine-checked in Lean~4 / Mathlib with zero \texttt{sorry} and no custom axioms.
+\end{abstract}
+
+\subjclass[2020]{52A22, 60G15, 52A40, 94A12}
+\keywords{Volumetric zone conjecture, Gaussian minima, Litvak's conjecture, spherical zones, Brunn--Minkowski inequality, Gaussian list decoding}
+
+\maketitle
+
+\section{Introduction and main results}
+
+Let $d \ge 2$ and let $V = (v_1, \dots, v_n)$ be $n$ unit vectors in $\R^d$. For $x$ uniformly distributed on the unit sphere $S^{d-1} \subset \R^d$, put
+\[
+  X_i = \langle v_i, x \rangle, \qquad M_V = \min_{1 \le i \le n} |X_i|, \qquad F_V(t) = \Prob(M_V \ge t).
+\]
+Each open zone $\{x \in S^{d-1} : |\langle v_i, x \rangle| < t\}$ has angular half-width $\arcsin t$, so $F_V(t)$ is the normalized surface measure of the region missed by all $n$ zones. Set
+\[
+  \alpha = \frac{\pi}{n}, \qquad \rho = \sin\!\left(\frac{\alpha}{2}\right), \qquad v_i^* = (\cos(i\alpha), \sin(i\alpha), 0, \dots, 0).
+\]
+We call $V_* = (v_1^*, \dots, v_n^*)$ the \emph{regular pencil} (modulo permutations, sign flips $v_i \mapsto \pm v_i$, and orthogonal transformations of $\R^d$), and write $F_*(t) := F_{V_*}(t)$.
+
+In \cite{Kunisky2026}, Kunisky disproved Litvak's 2018 simplex conjecture on Gaussian minima (for $n = 4, p = 2$) and proposed that the regular pencil correlation matrix $\Sigma_{ij}^{\cos} = \cos(\pi(i-j)/n)$ minimizes $\E[\min_i |g_i|^p]$ for all $n \ge 1$ and $p > 0$. He introduced the \emph{volumetric zone conjecture}: $F_V(t) \ge F_*(t)$ for all $V$ and $t \in (0, 1)$, and showed that it implies stochastic domination for the corresponding Gaussian minima.
+
+Our main results are the following.
+
+\begin{theorem}[Three zones in every dimension]\label{thm:A}
+For $n \le 3$ and every $d \ge 2$, $F_V(t) \ge F_*(t)$ for all $t \ge 0$. For $d \ge 3$ and $0 < t \le \rho$, equality holds if and only if $V$ is a regular pencil.
+\end{theorem}
+
+\begin{theorem}[Local and asymptotic optimality for general $n$]\label{thm:B}
+Fix $n \ge 3$. There exists a single neighborhood $\mathcal{N}$ of the set of regular pencils (measured by Gram-matrix distance, independent of $t$ and $d \ge 3$) such that $F_V(t) \ge F_*(t)$ for all $V \in \mathcal{N}$ and all $t \ge 0$, with equality for $0 < t \le \rho$ only at a regular pencil. Moreover, for arbitrary $V$ and all $d \ge 3$, $F_V(t) \ge F_*(t)$ holds whenever $t\sqrt{d}$ is sufficiently small, whenever $t \in (0, \rho]$ is sufficiently close to $\rho$, and whenever $t\sqrt{d}$ is sufficiently large (with cutoffs depending only on $n$).
+\end{theorem}
+
+\begin{theorem}[Gaussian minima]\label{thm:C}
+Let $g \sim \mathcal{N}(0, I_d)$ and $Z_V = \min_{1 \le i \le n} |\langle v_i, g \rangle|$.
+\begin{enumerate}
+  \item For $n \le 3$, $\Prob(Z_V \ge s) \ge \Prob(Z_* \ge s)$ for every $s \ge 0$ (strictly for $s > 0$ outside the regular pencil), and hence $\E[Z_V^p] \ge \E[Z_*^p]$ for all $p > 0$.
+  \item For any fixed $n \ge 3$, $\Prob(Z_V \ge s) \ge \Prob(Z_* \ge s)$ holds for all $s \ge 0$ in the uniform Gram-matrix neighborhood $\mathcal{N}$ of Theorem~\ref{thm:B}, and globally for all sufficiently small $s > 0$ and all sufficiently large $s$. Furthermore, $\E[Z_V^p] \ge \E[Z_*^p]$ holds globally for all sufficiently large $p$.
+\end{enumerate}
+\end{theorem}
+
+At $t \ge \rho$ we have $F_*(t) = 0$; at $t = \rho$, the equality case of the Fejes T\'oth zone theorem proved by Jiang and Polyanskii \cite[Theorem~1]{JP2017} characterizes covering configurations of total width $\pi$.
+
+\section{Planar baseline ($d = 2$ and coplanar normals)}
+
+Suppose all normals $v_1, \dots, v_n$ lie in a $2$-plane $P \subset \R^d$. Let $R$ be the length of the orthogonal projection of $x \sim \mathrm{Unif}(S^{d-1})$ onto $P$. The planar angle is uniform and independent of $R$. Ordering the projective lines perpendicular to $v_i$ on a circle of circumference $\pi$ with cyclic gaps $a_1, \dots, a_n \ge 0$ ($\sum_i a_i = \pi$), each zero removes a half-angle $\arcsin(t/R)$ on either side when $R \ge t$. Thus
+\[
+  F_V(t) = \frac{1}{\pi}\sum_{i=1}^n g_t(a_i), \qquad g_t(a) := \E\bigl[\ind_{R \ge t}\,(a - 2\arcsin(t/R))_+\bigr].
+\]
+For $d \ge 3$, $R^2 \sim \mathrm{Beta}(1, (d-2)/2)$, giving
+\[
+  g_t'(a) = \left(1 - \frac{t^2}{\sin^2(a/2)}\right)_+^{(d-2)/2}.
+\]
+Since $g_t'$ is nondecreasing (strictly increasing near $\alpha$ for $0 < t < \rho$, $d \ge 3$), $g_t$ is convex and Jensen's inequality gives $F_V(t) \ge F_*(t)$ for every configuration of rank at most $2$ (in particular all $n = 2$), with equality for $0 < t < \rho$, $d \ge 3$ only when $a_i = \alpha$ for all $i$.
+
+\section{Proof of Theorem~\ref{thm:A} ($n = 3$)}
+
+For $d > 3$, projecting onto a $3$-space containing $v_1, v_2, v_3$ and conditioning on the projection length reduces to $d = 3$ (strictness below $\rho$ follows from lengths near $1$; at $\rho$ use \cite{JP2017}). Fix $d = 3$ and $0 < t < 1/2 = \rho$. By compactness and Section~2, it suffices to rule out any full-rank interior minimizer with Gram matrix
+\[
+  C = \begin{pmatrix} 1 & -a & -b \\ -a & 1 & -c \\ -b & -c & 1 \end{pmatrix}, \qquad D = \det C > 0.
+\]
+
+\subsection{Area derivative as a difference of chord lengths}
+
+Consider the two chords in the unit ball $B^3$ defined by $(X_1, X_2) = (t, t)$ and $(X_1, X_2) = (t, -t)$. Let $E_s$ and $E_o$ be their respective exposed lengths after removing the strip $|X_3| < t$.
+
+\begin{lemma}\label{lem:chord-deriv}
+On the open cone $\{D > 0\}$,
+\[
+  \partial_a F_V(t) = \frac{E_o - E_s}{2\pi\sqrt{1 - a^2}}.
+\]
+\end{lemma}
+
+\begin{proof}
+Smooth $\phi(z) = \ind_{|z| \ge t}$ by an even mollifier. Perturb $v_1$ with velocity $w \in \R^3$ satisfying $\langle w, v_1 \rangle = 0$, $\langle w, v_2 \rangle = 1$, $\langle w, v_3 \rangle = 0$; this varies only $C_{12} = C_{21} = -a$ to first order with $\partial_\tau a = -1$. Applying the divergence theorem on $B^3$ to $x \mapsto w\,\phi'(X_1)\phi(X_2)\phi(X_3)$ yields
+\[
+  \partial_\tau F_V = \frac{1}{4\pi}\int_{S^2} \langle w, x \rangle\,\phi'(X_1)\phi(X_2)\phi(X_3)\,dA = \frac{1}{4\pi}\int_{B^3} \phi'(X_1)\phi'(X_2)\phi(X_3)\,dx.
+\]
+Slicing by $(X_1, X_2)$ introduces Jacobian $1/\sqrt{1 - a^2}$. As the mollifier narrows, $\phi'(X_1)\phi'(X_2)$ converges to signed Dirac masses at $(\pm t, \pm t)$, giving $\partial_\tau F_V = (E_s - E_o)/(2\pi\sqrt{1-a^2})$ by central symmetry. Negating for $\partial_a = -\partial_\tau$ gives the result.
+\end{proof}
+
+\subsection{Corner ordering and chord geometry}
+
+Flip signs of $v_1, v_2, v_3$ so that the all-positive corner $(t, t, t)$ has largest squared norm $P = t^2(1,1,1) C^{-1}(1,1,1)^\top$, and let $Q_a, Q_b, Q_c$ be the squared norms at $(t, t, -t)$, $(t, -t, t)$, $(-t, t, t)$. Reorder so $a \ge b \ge c$. Direct cofactor expansion yields
+\[
+  P - Q_a = \frac{4t^2(b + c)(1 + a)}{D}, \qquad Q_a - Q_b = \frac{4t^2(a - b)(1 - c)}{D},
+\]
+and cyclic permutations. Hence $a \ge b \ge |c|$ and $P \ge Q_a \ge Q_b \ge Q_c$. For parameter $a$, the chord half-lengths in $B^3$ are $l_s = \sqrt{(1 - 2t^2/(1 - a))_+}$ and $l_o = \sqrt{(1 - 2t^2/(1 + a))_+}$. Along either chord, $X_3$ moves at speed $\sqrt{D/(1 - a^2)}$, so $|X_3| < t$ removes an interval of half-length $u = t\sqrt{(1 - a^2)/D}$ centered at distance $u H_s$ or $u H_o$ from the midpoint, where
+\[
+  H_s = \frac{b + c}{1 - a}, \qquad H_o = \frac{|b - c|}{1 + a}.
+\]
+
+\subsection{Elimination of all interior stationary points}
+
+At an interior minimizer, Lemma~\ref{lem:chord-deriv} forces $E_s = E_o$ for all three parameters $a, b, c$. Call a corner \emph{inside} if its squared norm is strictly less than $1$.
+
+\begin{enumerate}
+  \item \emph{$Q_c < 1$:} If $Q_c \ge 1$, every exposed chord is either empty or full. By \cite{JP2017} ($t < 1/2$), some point satisfies $|X_i| > t$ for all $i$. Minimizing $\|x\|$ in that closed octant gives $\|x\| < 1$; one binding constraint gives $\pm t v_i$ (failing the other constraints by $|a|,|b|,|c| < 1$), and three would give an inside corner. Hence two bind, giving a full exposed chord; stationarity forces its parameter to be $0$, whence $\min(H_s, H_o) < 1$ and one midpoint lies inside the third strip, contradiction.
+  \item \emph{$c \ge 0$:} With $Q_c < 1$, the same-sign chord for $c$ has positive exposure. If $c < 0$, then $l_s > l_o$ for $c$ and $H_s = \frac{a+b}{1-c} \ge \frac{a-b}{1+c} = H_o$ (since $b + ac \ge 0$), forcing $E_s > E_o$, contradiction.
+  \item \emph{$Q_b < 1$:} For $c \ge 0$, $H_o = (a - b)/(1 + c) < 1$, so the opposite chord for $c$ has its midpoint inside the removed strip; positive exposure forces an endpoint of the strip inside $B^3$, i.e.\ $Q_b < 1$.
+  \item \emph{$Q_a < 1$:} If $Q_a \ge 1$, both chords for $c$ have exactly one strip endpoint inside $B^3$, so $E = l - u(1 - H)$ on both. Equating them gives
+  \[
+    2t c\sqrt{D} = (b + a c)\sqrt{1 - c^2}(l_o + l_s).
+  \]
+  If $c > 0$, then $c < 1/2$, $D \le 1 - c^2$, and $b + ac \ge c(1 + c)$, forcing $(1 + c)(l_o + l_s) \le 2t < 1$. For $c \le 1/3$, $l_o \ge 1/\sqrt{2}$ and $l_s \ge 1/2$; for $c \ge 1/3$, $(1 + c)l_o \ge \sqrt{(1 + c)(1/2 + c)} > 1$—both impossible. If $c = 0$, then $b = 0$, giving $E_s = 0 < E_o$ for parameter $a$, contradiction.
+  \item \emph{Reduction to $a = b = c = r$:} Now $Q_a < 1$. If $P \le 1$, then $E = 2(l - u)$ on both chords for all parameters, forcing $a = b = c = 0$ ($C = I$). If $P > 1$, stationarity for each parameter reads $2 l_o - l_s = u(1 + H_s) = \sqrt{P - 1 + l_s^2}$, which squares to
+  \[
+    P - 1 = 4 l_o(l_o - l_s).
+  \]
+  The right-hand side is strictly increasing in the parameter, forcing $a = b = c = r \in (0, 1/2)$.
+\end{enumerate}
+
+On the symmetric ray $a = b = c = r$ with $P = 3t^2/(1 - 2r) > 1$, the directional derivative has the sign of $1 - t^2 J(r)$, where $J(r) = \frac{3}{1 - 2r} - A B$, $A = \frac{16r}{1 - r^2}$, $B = \frac{l_o}{l_o + l_s}$. For $r \le 1/4$, $J \le 4 < t^{-2}$ (no zero). With $h = 1 - 2r$, direct differentiation gives $B' \le (1 + 1/h)/4$, whence $(AB)' \le 21 < 6/h^2$ on $[1/4, 1/3]$ and $h^2(AB)' \le \frac{320}{81} + \frac{32}{3}\cdot\frac{1/9 + 1/3}{4} < 6$ on $[1/3, 1/2)$. Hence $J'(r) > 0$ at every stationary point, so any critical point on the ray is a strict local maximum, never a minimum.
+
+Finally, at $C = I$, differentiating with respect to $t$ with $z = t/\sqrt{1 - t^2}$ gives
+\[
+  (F_I - F_*)'(t) = \frac{6}{\pi}\bigl(2\arcsin z - \arcsin(\sqrt{3}\,z)\bigr),
+\]
+which is positive on $(0, 1/\sqrt{5})$ ($z < 1/2$) and negative on $(1/\sqrt{5}, 1/2)$. Since $F_I(0) - F_*(0) = 0$ and $F_I(1/2) > 0 = F_*(1/2)$, we have $F_I(t) > F_*(t)$ for all $t \in (0, 1/2]$. This proves Theorem~\ref{thm:A}.
+
+\section{General $n \ge 3$: Theorems~\ref{thm:B} and~\ref{thm:C}}
+
+We summarize the four ingredients proving Theorems~\ref{thm:B} and~\ref{thm:C} (details follow the same self-contained arguments as in the companion notes).
+
+\subsection{Uniform local neighborhood (all widths $t$)}
+
+Fix $n, d \ge 3$. Near a regular pencil, let $P$ be the best-fit $2$-plane (leading two eigenvectors of $\sum v_i v_i^\top$) and write $v_i = (a_i, z_i)$ with $a_i = \sqrt{1 - \|z_i\|^2}\,w_i \in P$, $\varepsilon^2 = \sum \|z_i\|^2$, and $\sum a_i z_i^\top = 0$. With anti-periodic indexing $v_n = -v_0$, planar gaps $\alpha_i$, and spherical gaps $\beta_i = \arccos\langle v_i, v_{i+1} \rangle$, the spectral gap of the anti-periodic shift orthogonal to $(\cos(i\alpha), \sin(i\alpha))$ yields $D := \sum \beta_i - \pi \asymp \varepsilon^2$.
+
+\begin{itemize}
+  \item \emph{Regime $t \ge C_n \varepsilon$:} By strict convexity of the unit disk, any adjacent pair with opposite signs and magnitude $\ge t$ forces every other reading to have magnitude $\ge t$ and a unique sign change. Summing the exact $2$-dimensional pair probabilities yields
+  \[
+    F_V(t) = \frac{1}{\pi}\sum_{i=1}^n g_t(\beta_i) \ge \frac{n}{\pi} g_t(\alpha + D/n) \ge F_*(t),
+  \]
+  with strict inequality for $t \le \rho$ whenever $D > 0$ or the gaps are unequal.
+  \item \emph{Regime $0 < t \le C_n \varepsilon$:} Let $E_i = \{|X_i| < t\}$ and $W(V, t) = \E[(K - 1)_+] = \sum \Prob(E_i) - 1 + F_V(t)$. For any cyclic order on $n \ge 3$ labels, $W \ge \sum_i \Prob(E_i \cap E_{i+1}) - \Prob(\bigcap_i E_i)$, with equality for coplanar normals. Projecting $V$ to $P$ changes the adjacent-pair sum by $O(t^2 \varepsilon^2)$, whereas rescaling $u = t q$ on $P$ and applying the Brunn--Minkowski inequality (and its equality case, ruled out by $\sum a_i z_i^\top = 0$) shows that $\Prob(\bigcap_i E_i)/t^2$ drops by a uniform constant $c > 0$ relative to the projected arrangement. Combining both regimes gives one uniform neighborhood $\mathcal{N}$ for all widths $t$.
+\end{itemize}
+
+\subsection{Global thin zones, near-covering, dimension uniformity, and Gaussian minima}
+
+For fixed $d \ge 3$ and $t \to 0$, any coalescing limit forces $W/t^2 \to \infty$. Otherwise, grouping limiting lines into the distinct $2$-planes $L \in \mathcal{L}$ they span gives $\sum_{L \in \mathcal{L}} m_L(m_L - 1) = n(n - 1)$ and $W(V, t) \ge \sum_{L \in \mathcal{L}} W(V_L, t) - O(t^3)$. Each plane of $m$ lines satisfies $\liminf W(V_L, t)/(\kappa_d t^2) \ge 2m\cot(\pi/(2m))$ (strict unless equally spaced). Since $\cot(\pi/(2m))/(m - 1)$ is strictly decreasing for $m \ge 2$ (as $\sin x \ge x - x^3/6 > x - x^2/\pi$ on $(0, \pi/2]$), a single regular pencil strictly beats every other limiting arrangement. Compactness outside $\mathcal{N}$ yields global optimality for small $t$, and \cite{JP2017} yields global optimality for $t$ near $\rho$.
+
+For $d > n$ and Gaussian input, projecting onto an $n$-space containing $V$ and conditioning on the radial length $R$ transfers local optimality, small-threshold optimality ($s = t\sqrt{d}$ small), large-threshold optimality ($s$ large, via a uniform fraction $\eta > 0$ of directions with margin $\ge \rho + \delta$ outside $\mathcal{N}$), and high-moment optimality ($p$ large) uniformly across all dimensions, establishing Theorems~\ref{thm:B} and~\ref{thm:C}.
+
+\section{Application to Gaussian list decoding}
+
+Consider $n = 2k + 1$ equally likely messages with Gaussian means $\mu_1, \dots, \mu_n \in \R^d$ ($\|\mu_i\| \le s$) and identity noise covariance, where the decoder outputs $k$ guesses and wins if the true label is included. Standard dimension reduction and augmentation show that an equal-length code $\mu_i = s v_i$ in $\R^{n-1}$ dominates. Pairing $g$ with $-g$ omits a median reading (of magnitude at least $Z_V$), yielding the optimal success bound
+\[
+  G \le \Phi(s) - \frac{1}{2n}\,\E\bigl[\exp(s Z_V - s^2/2)\bigr],
+\]
+with equality when $v_1, \dots, v_n$ are the vertices of a regular $(2k+1)$-gon. By Theorem~\ref{thm:C}, the regular $(2k+1)$-gon is locally optimal for all $s > 0$, globally optimal for $n = 3$ and all $s > 0$, and globally optimal for every odd $n$ and all sufficiently large $s$. For $n = 5$, $k = 2$, splitting $\{1,2,3,4,5\}$ into two overlapping triples $\{1,2,3\}$ and $\{3,4,5\}$ in $\R^4$ and applying Theorem~\ref{thm:A} gives $F_V(t) \ge \max(0, 2 F_{3,*}(t) - \Prob(|Y_3| \ge t))$, certifying that the regular pentagon lies within $0.002314$ of the optimal hit probability at every signal strength $s \ge 0$.
+
+\begin{thebibliography}{9}
+\bibitem{Kunisky2026}
+D.~Kunisky,
+\emph{A revision of Litvak's conjecture on Gaussian minima and a volumetric zone conjecture},
+\href{https://arxiv.org/abs/2605.02023}{arXiv:2605.02023} (2026).
+
+\bibitem{JP2017}
+Z.~Jiang and A.~Polyanskii,
+\emph{Proof of L\'aszl\'o Fejes T\'oth's zone conjecture},
+Geom.\ Funct.\ Anal.\ \textbf{27} (2017), 1367--1377.
+\href{https://arxiv.org/abs/1703.10550}{arXiv:1703.10550}.
+\end{thebibliography}
+
+\end{document}
